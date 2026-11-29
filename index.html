@@ -87,7 +87,38 @@ button:hover { background:#a32e3e; }
   const db = supabase.createClient(
     "https://ywmgmkvrkdogabiyftki.supabase.co",
     "sb_publishable_0Pse40xxsNePH8SFvE9cKQ_Ghz1pdmp"
-  );
+  );document.addEventListener("DOMContentLoaded", () => {
+  const loginBtn = document.getElementById("loginBtn");
+    loginBtn.addEventListener("click", async () => {
+  const { data: { session } } = await db.auth.getSession();
+
+  if (session) {
+    const { error } = await db.auth.signOut();
+    if (error) alert(error.message);
+    return;
+  }
+
+  const email = prompt("Enter your email address:");
+  if (!email) return;
+
+  const { error } = await db.auth.signInWithOtp({
+    email: email.trim(),
+    options: {
+      emailRedirectTo: "https://foorza.github.io/edrl/"
+    }
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert("Check your email for a login link!");
+  }
+});
+
+  db.auth.onAuthStateChange((event, session) => {
+    loginBtn.textContent = session ? "Logout" : "Login";
+  });
+});
 </script>
 <body>
 <header>
@@ -96,7 +127,7 @@ button:hover { background:#a32e3e; }
       <img src="logo.png.png" class="brand-logo" alt="EDRL Logo"><span>EDRL <span style="color:#9aa3b2;font-weight:600">/ COMMUNITY LIST</span></span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="#list">Ranking</a><a href="#about">About</a><a href="#submit">Submit</a>
+      <a href="#list">Ranking</a><a href="#about">About</a><a href="#submit">Submit</a><button type="button" id="loginBtn">Login</button>
     </nav>
   </div>
 </header>
@@ -148,8 +179,18 @@ button:hover { background:#a32e3e; }
         <div class="field"><label for="original">Original rated level *</label><input id="original" required maxlength="70" placeholder="Original level"></div>
         <div class="field"><label for="creator">Creator *</label><input id="creator" required maxlength="50" placeholder="GD username"></div>
         <div class="field full"><label for="levelId">Level ID (optional)</label><input id="levelId" inputmode="numeric" maxlength="20" placeholder="12345678"></div>
+        <div class="field full">
+  <label for="submittedBy">Your GD username *</label>
+  <input id="submittedBy" required placeholder="Geometry Dash username">
+</div>
+        <div class="field full"><label for="youtubeUrl">YouTube video *</label><input id="youtubeUrl" type="url" required placeholder="YouTube link"></div>
+<div class="field full"><label for="rawFootage">Raw footage (optional)</label><input id="rawFootage" type="url" placeholder="Google Drive link"></div>
+        <div class="field full">
+  <label for="rawFile">Or upload raw footage (optional)</label>
+  <input id="rawFile" type="file" accept="video/*">
+</div>
       </div>
-      <p class="small">This creates a local suggestion on this device only. It will not automatically appear on the public list.</p>
+    <p class="small">Your submission will be reviewed by EDRL staff before appearing on the public list.</p>
       <div class="form-actions"><button class="secondary" id="cancelDialog" type="button">Cancel</button><button type="submit">Save suggestion</button></div>
     </form>
   </div>
@@ -230,6 +271,23 @@ button:hover { background:#a32e3e; }
   searchEl.addEventListener("input", render);
   sortEl.addEventListener("change", render);
 
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = prompt("Enter your email address:");
+  if (!email) return;
+
+  const { error } = await db.auth.signInWithOtp({
+    email: email.trim(),
+    options: {
+      emailRedirectTo: "https://foorza.github.io/edrl/"
+    }
+  });
+
+  if (error) {
+    alert("Login failed: " + error.message);
+  } else {
+    alert("Check your email for the login link!");
+  }
+});
   const dialog = document.getElementById("submitDialog");
   document.getElementById("submitOpen").addEventListener("click", () => dialog.showModal());
   document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
@@ -242,11 +300,42 @@ button:hover { background:#a32e3e; }
       creator: document.getElementById("creator").value.trim(),
       id: document.getElementById("levelId").value.trim()
     };
+    let rawFootagePath = null;
+const file = document.getElementById("rawFile").files[0];
+
+if (file) {
+  if (file.size > 50 * 1024 * 1024) {
+    alert("File is too large. Please use a raw footage link instead.");
+    return;
+  }
+
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) {
+    alert("Please log in to upload raw footage.");
+    return;
+  }
+
+  rawFootagePath = `${user.id}/${crypto.randomUUID()}-${file.name}`;
+
+  const { error: uploadError } = await db.storage
+    .from("raw-footage")
+    .upload(rawFootagePath, file);
+
+  if (uploadError) {
+    alert("Upload failed: " + uploadError.message);
+    return;
+  }
+}
     const { error } = await db.from("level_submissions").insert({
   level_name: suggestion.name,
   original_level: suggestion.original,
   creator: suggestion.creator,
-  level_id: suggestion.id
+  level_id: suggestion.id,
+      submitted_by: document.getElementById("submittedBy").value.trim(),
+      raw_footage_url: document.getElementById("rawFootage").value.trim() || null,
+      raw_footage_path: rawFootagePath,
+youtube_url: document.getElementById("youtubeUrl").value.trim()
 });
 
 if (error) {

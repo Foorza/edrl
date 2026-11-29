@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111318">
+  <title>Extreme Demon Recreation List</title>
+  <meta name="description" content="A community ranking of Geometry Dash Extreme Demon recreations, from easiest to hardest.">
+  <style>
+    :root {
+      --bg: #111318; --panel: #191c23; --panel2: #20242d; --line: #303541;
+      --text: #edf0f6; --muted: #9aa3b2; --accent: #70a7ff; --accent2: #9ac2ff;
+      --green: #6fd3a0; --red: #ff7777; --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); background: #15181e; }
+    .topbar { min-height: 68px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:12px; color:var(--text); font-weight:800; letter-spacing:.3px; }
+    .brand-mark { width:36px; height:36px; display:grid; place-items:center; border-radius:9px; background:linear-gradient(145deg,#79b4ff,#426dca); color:#101827; font-weight:900; }
+    nav { display:flex; gap:20px; color:var(--muted); font-size:14px; }
+    nav a { color:var(--muted); }
+    .hero { padding:38px 0 24px; }
+    .eyebrow { color:var(--accent2); text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:1.6px; }
+    h1 { margin:7px 0 8px; font-size:clamp(27px,4vw,40px); line-height:1.12; letter-spacing:-1px; }
+    .intro { max-width:700px; margin:0; color:var(--muted); }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0 28px; }
+    .stat { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:15px 17px; }
+    .stat strong { display:block; font-size:25px; line-height:1.2; }
+    .stat span { color:var(--muted); font-size:12px; }
+    .toolbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:0 0 13px; }
+    input, select, button { font:inherit; }
+    .search { flex:1 1 240px; min-width:0; }
+    input, select { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:11px 12px; outline:none; }
+    input:focus, select:focus { border-color:var(--accent); box-shadow:0 0 0 3px #70a7ff22; }
+    button { border:1px solid #477dc7; background:#315f9f; color:white; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:700; }
+    button:hover { background:#3c70b8; }
+    button.secondary { background:var(--panel2); border-color:var(--line); color:var(--text); }
+    .table-shell { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); }
+    .table-head, .level-row { display:grid; grid-template-columns:70px minmax(180px,1.4fr) minmax(150px,1fr) minmax(120px,.8fr) 100px; gap:12px; align-items:center; padding:12px 16px; }
+    .table-head { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; background:#20242c; font-weight:800; }
+    .level-row { min-height:65px; border-top:1px solid var(--line); }
+    .level-row:hover { background:#202630; }
+    .rank { color:var(--accent2); font-weight:800; font-variant-numeric:tabular-nums; }
+    .level-name { font-weight:750; }
+    .sub { display:block; color:var(--muted); font-size:12px; font-weight:400; }
+    .creator, .original { color:#c1c8d4; overflow-wrap:anywhere; }
+    .difficulty { justify-self:start; border:1px solid #704f35; background:#35271f; color:#ffc58c; border-radius:99px; padding:3px 9px; font-size:11px; font-weight:800; white-space:nowrap; }
+    .empty { padding:34px 16px; color:var(--muted); text-align:center; }
+    .footer { color:var(--muted); font-size:12px; padding:24px 0 38px; }
+    .note { border:1px solid #66512e; background:#2b2419; color:#e7c995; padding:12px 14px; border-radius:8px; margin:18px 0 0; font-size:13px; }
+    dialog { width:min(520px,calc(100% - 28px)); border:1px solid var(--line); border-radius:12px; padding:0; color:var(--text); background:var(--panel); box-shadow:0 20px 70px #0009; }
+    dialog::backdrop { background:#05070bcc; }
+    .modal-head { padding:17px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+    .modal-body { padding:18px 20px 20px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .field { display:flex; flex-direction:column; gap:5px; }
+    .field.full { grid-column:1/-1; }
+    .field label { color:var(--muted); font-size:12px; }
+    .field input { width:100%; }
+    .form-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+    .small { color:var(--muted); font-size:12px; margin:12px 0 0; }
+    @media (max-width:760px) {
+      .table-head { display:none; }
+      .level-row { grid-template-columns:42px 1fr auto; gap:9px; padding:13px 12px; }
+      .creator, .original { grid-column:2 / 3; font-size:12px; }
+      .difficulty { grid-column:3; grid-row:1; }
+      .stats { gap:8px; }
+      .stat { padding:12px; }
+      .stat strong { font-size:21px; }
+      nav { gap:12px; }
+    }
+    @media (max-width:430px) { nav a:nth-child(2) { display:none; } .form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#" aria-label="EDRL home">
+      <span class="brand-mark">E</span><span>EDRL <span style="color:#9aa3b2;font-weight:600">/ COMMUNITY LIST</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#list">Ranking</a><a href="#about">About</a><a href="#submit">Submit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Geometry Dash · Community project</div>
+    <h1>Extreme Demon Recreation List</h1>
+    <p class="intro">A community ranking of recreations of already-rated Extreme Demon levels, ordered from easiest to hardest. This is an independent fan project.</p>
+    <div class="stats">
+      <div class="stat"><strong id="levelCount">0</strong><span>Ranked recreations</span></div>
+      <div class="stat"><strong id="easiestName">—</strong><span>Easiest recreation</span></div>
+      <div class="stat"><strong id="hardestName">—</strong><span>Hardest recreation</span></div>
+    </div>
+  </section>
+
+  <section id="list">
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Search recreation, original level or creator..." aria-label="Search levels">
+      <select id="sort" aria-label="Sort order">
+        <option value="easy">Easiest → Hardest</option>
+        <option value="hard">Hardest → Easiest</option>
+        <option value="name">Name A → Z</option>
+      </select>
+      <button id="submitOpen" type="button">＋ Submit a level</button>
+    </div>
+    <div class="table-shell">
+      <div class="table-head"><span>Rank</span><span>Recreation</span><span>Original level</span><span>Creator</span><span>Type</span></div>
+      <div id="levelList" aria-live="polite"></div>
+    </div>
+    <p class="small">Ranks are displayed in the order stored in the list. Add your real entries in the <code>levels</code> array near the bottom of this file.</p>
+  </section>
+
+  <section id="about" class="note">
+    <strong>About this list:</strong> EDRL is an unofficial community project and is not affiliated with RobTop Games or the Geometry Dash Demonlist. Level entries and rankings should be checked by the list's moderators.
+  </section>
+  <section id="submit" class="footer">
+    <strong>Want to contribute?</strong> Use “Submit a level” to prepare a suggestion. This demo stores suggestions only in your current browser and does not send them to a server. For public submissions, connect a form service or create a backend.
+    <p>© <span id="year"></span> Extreme Demon Recreation List · Fan-made project</p>
+  </section>
+</main>
+
+<dialog id="submitDialog">
+  <div class="modal-head"><strong>Suggest a recreation</strong><button class="secondary" id="closeDialog" type="button" aria-label="Close">✕</button></div>
+  <div class="modal-body">
+    <form id="submitForm">
+      <div class="form-grid">
+        <div class="field full"><label for="recreation">Recreation level name *</label><input id="recreation" required maxlength="70" placeholder="Your recreation"></div>
+        <div class="field"><label for="original">Original rated level *</label><input id="original" required maxlength="70" placeholder="Original level"></div>
+        <div class="field"><label for="creator">Creator *</label><input id="creator" required maxlength="50" placeholder="GD username"></div>
+        <div class="field full"><label for="levelId">Level ID (optional)</label><input id="levelId" inputmode="numeric" maxlength="20" placeholder="12345678"></div>
+      </div>
+      <p class="small">This creates a local suggestion on this device only. It will not automatically appear on the public list.</p>
+      <div class="form-actions"><button class="secondary" id="cancelDialog" type="button">Cancel</button><button type="submit">Save suggestion</button></div>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  // Replace these sample entries with your real recreations.
+  // Lower order numbers appear closer to the easiest end of the list.
+  const levels = [
+    { name: "Example Recreation 1", original: "Example Extreme Demon", creator: "CreatorName", id: "12345678", type: "Recreation" },
+    { name: "Example Recreation 2", original: "Another Rated Demon", creator: "AnotherCreator", id: "23456789", type: "Recreation" },
+    { name: "Example Recreation 3", original: "Harder Example", creator: "GDPlayer", id: "34567890", type: "Recreation" }
+  ];
+
+  const listEl = document.getElementById("levelList");
+  const searchEl = document.getElementById("search");
+  const sortEl = document.getElementById("sort");
+
+  function render() {
+    const query = searchEl.value.trim().toLowerCase();
+    let shown = levels.filter(level =>
+      [level.name, level.original, level.creator, level.id].join(" ").toLowerCase().includes(query)
+    );
+    if (sortEl.value === "hard") shown = [...shown].reverse();
+    if (sortEl.value === "name") shown = [...shown].sort((a,b) => a.name.localeCompare(b.name));
+
+    listEl.innerHTML = "";
+    if (!shown.length) {
+      listEl.innerHTML = '<div class="empty">No levels found. Try another search.</div>';
+    } else {
+      shown.forEach((level) => {
+        const original = escapeHtml(level.original);
+        const row = document.createElement("div");
+        row.className = "level-row";
+        row.innerHTML = `
+          <span class="rank">#${levels.indexOf(level) + 1}</span>
+          <span class="level-name">${escapeHtml(level.name)}${level.id ? `<span class="sub">ID: ${escapeHtml(level.id)}</span>` : ""}</span>
+          <span class="original">${original}</span>
+          <span class="creator">${escapeHtml(level.creator)}</span>
+          <span class="difficulty">${escapeHtml(level.type || "Recreation")}</span>`;
+        listEl.appendChild(row);
+      });
+    }
+    document.getElementById("levelCount").textContent = levels.length;
+    document.getElementById("easiestName").textContent = levels[0]?.name || "—";
+    document.getElementById("hardestName").textContent = levels[levels.length - 1]?.name || "—";
+  }
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+  }
+  searchEl.addEventListener("input", render);
+  sortEl.addEventListener("change", render);
+
+  const dialog = document.getElementById("submitDialog");
+  document.getElementById("submitOpen").addEventListener("click", () => dialog.showModal());
+  document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+  document.getElementById("cancelDialog").addEventListener("click", () => dialog.close());
+  document.getElementById("submitForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const suggestion = {
+      name: document.getElementById("recreation").value.trim(),
+      original: document.getElementById("original").value.trim(),
+      creator: document.getElementById("creator").value.trim(),
+      id: document.getElementById("levelId").value.trim()
+    };
+    const saved = JSON.parse(localStorage.getItem("edrlSuggestions") || "[]");
+    saved.push(suggestion);
+    localStorage.setItem("edrlSuggestions", JSON.stringify(saved));
+    alert("Suggestion saved in this browser. It has not been sent to the website owner.");
+    event.target.reset();
+    dialog.close();
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+  render();
+</script>
+</body>
+</html>

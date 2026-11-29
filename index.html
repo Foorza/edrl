@@ -112,7 +112,7 @@
       <button id="submitOpen" type="button">＋ Submit a level</button>
     </div>
     <div class="table-shell">
-      <div class="table-head"><span>Rank</span><span>Recreation</span><span>Original level</span><span>Creator</span><span>Type</span></div>
+     <div class="table-head"><span>Rank</span><span>Recreation</span><span>Original level</span><span>Creator</span><span>Verifier / Showcase</span></div>
       <div id="levelList" aria-live="polite"></div>
     </div>
     <p class="small">Ranks are displayed in the order stored in the list. Add your real entries in the <code>levels</code> array near the bottom of this file.</p>
@@ -146,11 +146,35 @@
 <script>
   // Replace these sample entries with your real recreations.
   // Lower order numbers appear closer to the easiest end of the list.
-  const levels = [
-    { name: "Example Recreation 1", original: "Example Extreme Demon", creator: "CreatorName", id: "12345678", type: "Recreation" },
-    { name: "Example Recreation 2", original: "Another Rated Demon", creator: "AnotherCreator", id: "23456789", type: "Recreation" },
-    { name: "Example Recreation 3", original: "Harder Example", creator: "GDPlayer", id: "34567890", type: "Recreation" }
-  ];
+ const levels = [
+  {
+    name: "Greg",
+    original: "Grief",
+    creator: "Tride",
+    id: "150531998",
+    verifier: "Unverified",
+    youtube: "https://www.youtube.com/watch?v=Yhoiz_1rltU",
+    type: "Recreation"
+  },
+  {
+    name: "Astro 13",
+    original: "Artemis 13",
+    creator: "Isaaaa14",
+    id: "150775829",
+    verifier: "Unverified",
+    youtube: "https://www.youtube.com/watch?v=ip3fwDtGY8s",
+    type: "Recreation"
+  },
+  {
+    name: "Orbit (EASY)",
+    original: "Orbit",
+    creator: "MindCap",
+    id: "N/A",
+    verifier: "Unverified",
+    youtube: "https://www.youtube.com/watch?v=1i_ahr-niSw",
+    type: "Recreation"
+  }
+];
 
   const listEl = document.getElementById("levelList");
   const searchEl = document.getElementById("search");
@@ -177,7 +201,7 @@
           <span class="level-name">${escapeHtml(level.name)}${level.id ? `<span class="sub">ID: ${escapeHtml(level.id)}</span>` : ""}</span>
           <span class="original">${original}</span>
           <span class="creator">${escapeHtml(level.creator)}</span>
-          <span class="difficulty">${escapeHtml(level.type || "Recreation")}</span>`;
+         <span class="difficulty">${escapeHtml(level.verifier)} · <a href="${escapeHtml(level.youtube)}" target="_blank" rel="noopener noreferrer">Showcase</a></span>`;
         listEl.appendChild(row);
       });
     }

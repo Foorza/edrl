@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111318">
+  <meta name="theme-color" content="#160f12">
   <title>Extreme Demon Recreation List</title>
   <meta name="description" content="A community ranking of Geometry Dash Extreme Demon recreations, from easiest to hardest.">
   <style>
-    :root {
-      --bg: #111318; --panel: #191c23; --panel2: #20242d; --line: #303541;
-      --text: #edf0f6; --muted: #9aa3b2; --accent: #70a7ff; --accent2: #9ac2ff;
-      --green: #6fd3a0; --red: #ff7777; --radius: 10px;
-    }
+   :root {
+  --bg: #160f12; --panel: #24181d; --panel2: #302027; --line: #492b32;
+  --text: #f5edef; --muted: #b9a3aa; --accent: #ed7a85; --accent2: #ffb0b8;
+  --green: #6fd3a0; --red: #ff7777; --radius: 10px;
+}
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
     a { color: var(--accent2); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
-    header { border-bottom: 1px solid var(--line); background: #15181e; }
+  header { border-bottom:1px solid var(--line); background:#1e1318; }
     .topbar { min-height: 68px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
     .brand { display:flex; align-items:center; gap:12px; color:var(--text); font-weight:800; letter-spacing:.3px; }
     .brand-mark { width:36px; height:36px; display:grid; place-items:center; border-radius:9px; background:linear-gradient(145deg,#79b4ff,#426dca); color:#101827; font-weight:900; }
@@ -36,16 +36,18 @@
     input, select, button { font:inherit; }
     .search { flex:1 1 240px; min-width:0; }
     input, select { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:11px 12px; outline:none; }
-    input:focus, select:focus { border-color:var(--accent); box-shadow:0 0 0 3px #70a7ff22; }
-    button { border:1px solid #477dc7; background:#315f9f; color:white; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:700; }
-    button:hover { background:#3c70b8; }
+    input:focus, select:focus { border-color:var(--accent); box-shadow:0 0 0 3px #ed7a8522; }
+ button { border:1px solid #a43b49; background:#8b202d; color:white; border-radius:8px; padding:10px 15px; cursor:pointer; font-weight:700; }
+button:hover { background:#a32e3e; }
+#submitOpen { background:#246344; border-color:#39855c; }
+#submitOpen:hover { background:#307d55; }
     button.secondary { background:var(--panel2); border-color:var(--line); color:var(--text); }
     .table-shell { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); }
   .table-head, .level-row { display:grid; grid-template-columns:45px 120px minmax(140px,1.4fr) minmax(110px,1fr) minmax(100px,.8fr) 200px; gap:12px; align-items:center; padding:12px 16px; }
     .level-thumb { width:120px; aspect-ratio:16/9; object-fit:cover; border-radius:6px; }
-    .table-head { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; background:#20242c; font-weight:800; }
+    .table-head { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; background:var(--panel2); font-weight:800; }
     .level-row { min-height:65px; border-top:1px solid var(--line); }
-    .level-row:hover { background:#202630; }
+.level-row:hover { background:#352229; }
     .rank { color:var(--accent2); font-weight:800; font-variant-numeric:tabular-nums; }
     .level-name { font-weight:750; }
     .sub { display:block; color:var(--muted); font-size:12px; font-weight:400; }
@@ -200,7 +202,7 @@
         const row = document.createElement("div");
         row.className = "level-row";
         row.innerHTML = `
-          <span class="rank">#${levels.indexOf(level) + 1}</span>
+       <span class="rank" style="color:${['#FFD700','#C0C0C0','#CD7F32'][levels.indexOf(level)] || 'var(--accent2)'}">#${levels.indexOf(level) + 1}</span>
           <a href="${escapeHtml(level.youtube)}" target="_blank" rel="noopener noreferrer"><img class="level-thumb" src="https://i.ytimg.com/vi/${escapeHtml(level.youtube.split('v=')[1])}/hqdefault.jpg" alt="Level thumbnail"></a>
           <span class="level-name">${escapeHtml(level.name)}${level.id ? `<span class="sub">ID: ${escapeHtml(level.id)}</span>` : ""}</span>
           <span class="original">${original}</span>

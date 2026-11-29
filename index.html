@@ -81,7 +81,14 @@ button:hover { background:#a32e3e; }
 }
     @media (max-width:430px) { nav a:nth-child(2) { display:none; } .form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } }
   </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+  <script>
+  const db = supabase.createClient(
+    "https://ywmgmkvrkdogabiyftki.supabase.co",
+    "sb_publishable_0Pse40xxsNePH8SFvE9cKQ_Ghz1pdmp"
+  );
+</script>
 <body>
 <header>
   <div class="wrap topbar">
@@ -227,7 +234,7 @@ button:hover { background:#a32e3e; }
   document.getElementById("submitOpen").addEventListener("click", () => dialog.showModal());
   document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
   document.getElementById("cancelDialog").addEventListener("click", () => dialog.close());
-  document.getElementById("submitForm").addEventListener("submit", event => {
+  document.getElementById("submitForm").addEventListener("submit", async event => {
     event.preventDefault();
     const suggestion = {
       name: document.getElementById("recreation").value.trim(),
@@ -235,10 +242,19 @@ button:hover { background:#a32e3e; }
       creator: document.getElementById("creator").value.trim(),
       id: document.getElementById("levelId").value.trim()
     };
-    const saved = JSON.parse(localStorage.getItem("edrlSuggestions") || "[]");
-    saved.push(suggestion);
-    localStorage.setItem("edrlSuggestions", JSON.stringify(saved));
-    alert("Suggestion saved in this browser. It has not been sent to the website owner.");
+    const { error } = await db.from("level_submissions").insert({
+  level_name: suggestion.name,
+  original_level: suggestion.original,
+  creator: suggestion.creator,
+  level_id: suggestion.id
+});
+
+if (error) {
+  alert("Submission failed: " + error.message);
+  return;
+}
+
+alert("Level submitted successfully! Awaiting staff review.");
     event.target.reset();
     dialog.close();
   });

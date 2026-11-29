@@ -41,7 +41,8 @@
     button:hover { background:#3c70b8; }
     button.secondary { background:var(--panel2); border-color:var(--line); color:var(--text); }
     .table-shell { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); }
-    .table-head, .level-row { display:grid; grid-template-columns:70px minmax(180px,1.4fr) minmax(150px,1fr) minmax(120px,.8fr) 100px; gap:12px; align-items:center; padding:12px 16px; }
+  .table-head, .level-row { display:grid; grid-template-columns:45px 120px minmax(140px,1.4fr) minmax(110px,1fr) minmax(100px,.8fr) 200px; gap:12px; align-items:center; padding:12px 16px; }
+    .level-thumb { width:120px; aspect-ratio:16/9; object-fit:cover; border-radius:6px; }
     .table-head { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; background:#20242c; font-weight:800; }
     .level-row { min-height:65px; border-top:1px solid var(--line); }
     .level-row:hover { background:#202630; }
@@ -64,16 +65,18 @@
     .field input { width:100%; }
     .form-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
     .small { color:var(--muted); font-size:12px; margin:12px 0 0; }
-    @media (max-width:760px) {
-      .table-head { display:none; }
-      .level-row { grid-template-columns:42px 1fr auto; gap:9px; padding:13px 12px; }
-      .creator, .original { grid-column:2 / 3; font-size:12px; }
-      .difficulty { grid-column:3; grid-row:1; }
-      .stats { gap:8px; }
-      .stat { padding:12px; }
-      .stat strong { font-size:21px; }
-      nav { gap:12px; }
-    }
+  @media (max-width:900px) {
+  .table-head { display:none; }
+  .level-row { grid-template-columns:32px 100px minmax(0,1fr); gap:9px; padding:13px 12px; }
+  .level-thumb { width:100%; }
+  .level-name { grid-column:3; grid-row:1; }
+  .creator, .original { grid-column:3; font-size:12px; }
+  .difficulty { grid-column:2 / 4; white-space:normal; }
+  .stats { gap:8px; }
+  .stat { padding:12px; }
+  .stat strong { font-size:21px; }
+  nav { gap:12px; }
+}
     @media (max-width:430px) { nav a:nth-child(2) { display:none; } .form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } }
   </style>
 </head>
@@ -112,7 +115,7 @@
       <button id="submitOpen" type="button">＋ Submit a level</button>
     </div>
     <div class="table-shell">
-     <div class="table-head"><span>Rank</span><span>Recreation</span><span>Original level</span><span>Creator</span><span>Verifier / Showcase</span></div>
+   <div class="table-head"><span>Rank</span><span>Thumbnail</span><span>Recreation</span><span>Original level</span><span>Creator</span><span>Verifier / Showcase</span></div>
       <div id="levelList" aria-live="polite"></div>
     </div>
     <p class="small">Ranks are displayed in the order stored in the list. Add your real entries in the <code>levels</code> array near the bottom of this file.</p>
@@ -198,6 +201,7 @@
         row.className = "level-row";
         row.innerHTML = `
           <span class="rank">#${levels.indexOf(level) + 1}</span>
+          <a href="${escapeHtml(level.youtube)}" target="_blank" rel="noopener noreferrer"><img class="level-thumb" src="https://i.ytimg.com/vi/${escapeHtml(level.youtube.split('v=')[1])}/hqdefault.jpg" alt="Level thumbnail"></a>
           <span class="level-name">${escapeHtml(level.name)}${level.id ? `<span class="sub">ID: ${escapeHtml(level.id)}</span>` : ""}</span>
           <span class="original">${original}</span>
           <span class="creator">${escapeHtml(level.creator)}</span>

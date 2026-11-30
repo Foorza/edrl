@@ -378,7 +378,7 @@ alert("Level submitted successfully! Awaiting staff review.");
       creator: level.creator,
       id: level.level_id,
       verifier: "Unverified",
-      youtube: level.youtube_url.replace("youtu.be/", "www.youtube.com/watch?v=").split("?si=")[0],
+      youtube: level.youtube_url.trim(),
       type: "Recreation"
     });
   });

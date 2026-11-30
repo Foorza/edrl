@@ -80,6 +80,37 @@ button:hover { background:#a32e3e; }
   nav { gap:12px; }
 }
     @media (max-width:430px) { nav a:nth-child(2) { display:none; } .form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } }
+    #recordOpen {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffe78a, #e5b62e, #bc8413);
+  color: #392500;
+  border: 1px solid #ffe391;
+  font-weight: 800;
+  box-shadow: 0 0 12px #d4af3733;
+}
+
+#recordOpen::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 35%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent);
+  transform: skewX(-25deg);
+  animation: goldSweep 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes goldSweep {
+  0% { left: -70%; }
+  45%, 100% { left: 140%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #recordOpen::after { animation: none; }
+}
   </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -194,6 +225,41 @@ button:hover { background:#a32e3e; }
       <div class="form-actions"><button class="secondary" id="cancelDialog" type="button">Cancel</button><button type="submit">Save suggestion</button></div>
     </form>
   </div>
+</dialog>
+  <dialog id="recordDialog">
+  <h2>Submit a record</h2>
+
+  <form id="recordForm">
+    <div class="field full">
+      <label>Geometry Dash username</label>
+      <input id="recordPlayer" required>
+    </div>
+
+    <div class="field full">
+      <label>Level</label>
+      <select id="recordLevel" required></select>
+    </div>
+
+    <div class="field full">
+      <label>Completion percentage</label>
+      <input id="recordProgress" type="number" min="1" max="100" required>
+    </div>
+
+    <div class="field full">
+      <label>YouTube proof URL</label>
+      <input id="recordVideo" type="url" required>
+    </div>
+
+    <div class="field full">
+      <label>Raw footage (optional)</label>
+      <input id="recordRaw" type="file" accept="video/*">
+    </div>
+
+    <div class="form-actions">
+      <button id="cancelRecord" type="button">Cancel</button>
+      <button type="submit">Submit record</button>
+    </div>
+  </form>
 </dialog>
 
 <script>
@@ -388,6 +454,80 @@ alert("Level submitted successfully! Awaiting staff review.");
 
 render();
 loadApprovedLevels();
+  const recordDialog = document.getElementById("recordDialog");
+
+document.getElementById("recordOpen").addEventListener("click", () => {
+  const select = document.getElementById("recordLevel");
+
+  select.innerHTML = "";
+
+  levels.forEach((level) => {
+    const option = document.createElement("option");
+    option.value = level.name;
+    option.textContent = level.name;
+    select.appendChild(option);
+  });
+
+  recordDialog.showModal();
+});
+
+document.getElementById("cancelRecord").addEventListener("click", () => {
+  recordDialog.close();
+});
+  document.getElementById("recordForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const file = document.getElementById("recordRaw").files[0];
+
+  let rawFootagePath = null;
+  submitButton.disabled = true;
+
+  try {
+    if (file) {
+      const { data: { user } } = await db.auth.getUser();
+
+      if (!user) {
+        throw new Error("Please log in to upload raw footage.");
+      }
+
+      if (file.size > 50 * 1024 * 1024) {
+        throw new Error("Raw footage must be under 50 MB.");
+      }
+
+      rawFootagePath = `${user.id}/${crypto.randomUUID()}-${file.name}`;
+
+      const { error: uploadError } = await db.storage
+        .from("raw-footage")
+        .upload(rawFootagePath, file);
+
+      if (uploadError) throw uploadError;
+    }
+
+    const { error } = await db
+      .from("completion_submissions")
+      .insert({
+        player_name: document.getElementById("recordPlayer").value.trim(),
+        level_name: document.getElementById("recordLevel").value,
+        progress: Number(document.getElementById("recordProgress").value),
+        video_url: document.getElementById("recordVideo").value.trim(),
+        raw_footage_path: rawFootagePath,
+        status: "pending"
+      });
+
+    if (error) throw error;
+
+    alert("Record submitted successfully!");
+    form.reset();
+    recordDialog.close();
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    submitButton.disabled = false;
+  }
+});
 </script>
 </body>
 </html>

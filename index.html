@@ -261,7 +261,7 @@ button:hover { background:#a32e3e; }
         row.className = "level-row";
         row.innerHTML = `
        <span class="rank" style="color:${['#FFD700','#C0C0C0','#CD7F32'][levels.indexOf(level)] || 'var(--accent2)'}">#${levels.indexOf(level) + 1}</span>
-          <a href="${escapeHtml(level.youtube)}" target="_blank" rel="noopener noreferrer"><img class="level-thumb" src="https://i.ytimg.com/vi/${escapeHtml(level.youtube.split('v=')[1])}/hqdefault.jpg" alt="Level thumbnail"></a>
+          <a href="${escapeHtml(level.youtube)}" target="_blank" rel="noopener noreferrer"><img class="level-thumb" src="https://i.ytimg.com/vi/${escapeHtml(level.youtube.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1] || "")}/hqdefault.jpg" alt="Level thumbnail"></a>
           <span class="level-name">${escapeHtml(level.name)}${level.id ? `<span class="sub">ID: ${escapeHtml(level.id)}</span>` : ""}</span>
           <span class="original">${original}</span>
           <span class="creator">${escapeHtml(level.creator)}</span>

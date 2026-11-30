@@ -111,6 +111,47 @@ button:hover { background:#a32e3e; }
 @media (prefers-reduced-motion: reduce) {
   #recordOpen::after { animation: none; }
 }
+    #clouds-left,
+#clouds-right {
+  position: fixed;
+  top: 0;
+  width: 180px;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#clouds-left {
+  left: 0;
+}
+
+#clouds-right {
+  right: 0;
+}
+
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.side-cloud {
+  position: absolute;
+  width: 160px;
+  height: 180px;
+}
+
+#clouds-right .side-cloud {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 1500px) {
+  #clouds-left,
+  #clouds-right {
+    display: none;
+  }
+}
   </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -152,6 +193,8 @@ button:hover { background:#a32e3e; }
 });
 </script>
 <body>
+  <div id="clouds-left" aria-hidden="true"></div>
+<div id="clouds-right" aria-hidden="true"></div>
 <header>
   <div class="wrap topbar">
     <a class="brand" href="#" aria-label="EDRL home">
@@ -528,6 +571,67 @@ document.getElementById("cancelRecord").addEventListener("click", () => {
     submitButton.disabled = false;
   }
 });
+  const cloudColors = [
+  "#350910",
+  "#641321",
+  "#992333",
+  "#D13D49"
+];
+
+const cloudLayers = [];
+
+["clouds-left", "clouds-right"].forEach((side) => {
+  const container = document.getElementById(side);
+
+  cloudColors.forEach((color, layer) => {
+    const group = document.createElement("div");
+    group.className = "cloud-layer";
+
+    for (let i = -3; i < Math.ceil(window.innerHeight / 65) + 5; i++) {
+      const cloud = document.createElement("div");
+      cloud.className = "side-cloud";
+
+      cloud.style.top = `${i * 65 + layer * 25}px`;
+      cloud.style[side === "clouds-left" ? "left" : "right"] =
+        `${-15 - layer * 24 + Math.sin(i * 2) * 12}px`;
+
+      cloud.innerHTML = `
+        <svg viewBox="0 0 100 130" width="100%">
+          <path d="M0 0 H32
+            Q65 -2 65 29
+            Q97 30 92 61
+            Q107 91 73 102
+            Q72 130 35 130 H0 Z"
+            fill="${color}"/>
+        </svg>
+      `;
+
+      group.appendChild(cloud);
+    }
+
+    container.appendChild(group);
+
+    cloudLayers.push({
+      element: group,
+      speed: 0.12 + layer * 0.18
+    });
+  });
+});
+
+function updateClouds() {
+  const scroll = window.scrollY;
+
+  cloudLayers.forEach(({ element, speed }) => {
+    const offset = (scroll * speed) % 65;
+    element.style.transform = `translateY(${-offset}px)`;
+  });
+}
+
+window.addEventListener("scroll", updateClouds, {
+  passive: true
+});
+
+updateClouds();
 </script>
 </body>
 </html>

@@ -199,7 +199,7 @@ button:hover { background:#a32e3e; }
 <script>
   // Replace these sample entries with your real recreations.
   // Lower order numbers appear closer to the easiest end of the list.
- const levels = [
+ let levels = [
   {
     name: "Greg",
     original: "Grief",
@@ -358,7 +358,36 @@ alert("Level submitted successfully! Awaiting staff review.");
     dialog.close();
   });
   document.getElementById("year").textContent = new Date().getFullYear();
+  async function loadApprovedLevels() {
+  const { data, error } = await db
+    .from("approved_levels")
+    .select("level_name,level_id,original_level,creator,youtube_url,rank")
+    .order("rank", { ascending: true });
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  data.forEach(level => {
+    if (levels.some(l => l.id === level.level_id)) return;
+
+    levels.splice(Math.max(0, level.rank - 1), 0, {
+      name: level.level_name,
+      original: level.original_level,
+      creator: level.creator,
+      id: level.level_id,
+      verifier: "Unverified",
+      youtube: level.youtube_url.replace("youtu.be/", "www.youtube.com/watch?v=").split("?si=")[0],
+      type: "Recreation"
+    });
+  });
+
   render();
+}
+
+render();
+loadApprovedLevels();
 </script>
 </body>
 </html>

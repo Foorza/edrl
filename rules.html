@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rules & Guidelines | EDRL</title>
+<link rel="icon" href="logo.png.png">
+<meta name="theme-color" content="#992333">
+<meta property="og:title" content="EDRL Rules & Guidelines">
+<meta property="og:description" content="Official level and record submission requirements.">
+<meta property="og:image" content="https://foorza.github.io/edrl/logo.png.png">
+
+<style>
+:root {
+  --background: #171112;
+  --panel: #24181c;
+  --border: #512b35;
+  --accent: #ff9ca7;
+  --text: #f5eeee;
+  --muted: #c4a8ae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+header img {
+  width: 45px;
+  border-radius: 8px;
+}
+
+header a {
+  margin-left: auto;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1050px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: var(--accent);
+  margin-top: 0;
+  line-height: 1.4;
+}
+
+h3 {
+  color: #ffced4;
+  margin-top: 25px;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin: 25px 0;
+}
+
+li {
+  margin-bottom: 12px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.contents a {
+  display: block;
+  text-decoration: none;
+  padding: 5px 0;
+}
+
+.contents a:hover {
+  text-decoration: underline;
+}
+
+.notice {
+  background: #35191f;
+  border-left: 4px solid #d13d49;
+  padding: 16px;
+  border-radius: 5px;
+  margin: 20px 0;
+}
+
+.allowed {
+  color: #83dba1;
+}
+
+.denied {
+  color: #ff8585;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.examples img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.example-label {
+  text-align: center;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+}
+
+@media (max-width: 650px) {
+  .examples {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .section {
+    padding: 18px;
+  }
+
+  main {
+    margin-top: 25px;
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png.png" alt="EDRL logo">
+  <strong>EDRL</strong>
+  <a href="index.html">← Back to list</a>
+</header>
+
+<main>
+
+<h1>Rules & Guidelines</h1>
+
+<p class="subtitle">
+  Official rules for the Extreme Demon Recreation List.
+</p>
+
+<p>
+  The Extreme Demon Recreation List is a community project
+  dedicated to ranking genuine recreations of existing
+  Geometry Dash Extreme Demons. These guidelines explain
+  which levels qualify, how difficulty is determined,
+  and what evidence is required when submitting records.
+</p>
+
+<div class="notice">
+  Please read all relevant requirements before submitting
+  a level or record. Meeting the basic requirements does
+  not automatically guarantee acceptance.
+</div>
+
+<section class="section contents">
+  <h2>Table of Contents</h2>
+
+  <a href="#eligibility">01 — Level Eligibility</a>
+  <a href="#remakes">02 — What Counts as a Remake?</a>
+  <a href="#verification">03 — Verification and Human Limits</a>
+  <a href="#ranking">04 — Ranking and Difficulty</a>
+  <a href="#submissions">05 — Level Submissions</a>
+  <a href="#records">06 — Record Requirements</a>
+  <a href="#footage">07 — Raw Footage Requirements</a>
+  <a href="#mods">08 — Modifications and Cheating</a>
+  <a href="#updates">09 — Level Updates</a>
+  <a href="#appeals">10 — Rejections and Appeals</a>
+  <a href="#staff">11 — Staff Decisions</a>
+</section>
+
+<section class="section" id="eligibility">
+  <h2>01 — Level Eligibility</h2>
+
+  <p>
+    To qualify for the EDRL, a level must be a genuine
+    recreation of an existing Geometry Dash Extreme Demon.
+    The purpose of the list is to recognize creative
+    reinterpretations rather than ordinary copies or
+    difficulty modifications.
+  </p>
+
+  <ul>
+    <li>
+      The original level must already be officially rated
+      as an Extreme Demon in Geometry Dash.
+    </li>
+
+    <li>
+      The recreation must have a recognizable connection
+      to its original level.
+    </li>
+
+    <li>
+      The recreation must contain meaningful changes to
+      its gameplay, structures, decoration, or overall design.
+    </li>
+
+    <li>
+      The recreation itself does not need to be rated
+      or verified.
+    </li>
+
+    <li>
+      The level must be realistically possible for
+      a human player to complete.
+    </li>
+
+    <li>
+      The level must demonstrate enough quality and
+      development to be considered a genuine recreation.
+    </li>
+  </ul>
+
+  <p>
+    Being inspired by an Extreme Demon is not automatically
+    enough. Staff must be able to identify a meaningful
+    connection between the recreation and its original.
+  </p>
+</section>
+
+<section class="section" id="remakes">
+  <h2>02 — What Counts as a Remake?</h2>
+
+  <p>
+    A remake is a creative reinterpretation of an existing
+    level. It should preserve enough of the original
+    level's identity to remain recognizable while
+    introducing meaningful new design choices.
+  </p>
+
+  <h3 class="allowed">Generally acceptable</h3>
+
+  <ul>
+    <li>
+      Rebuilding recognizable sections using redesigned
+      structures and obstacles.
+    </li>
+
+    <li>
+      Reimagining the original gameplay while preserving
+      its recognizable identity.
+    </li>
+
+    <li>
+      Creating a modernized version with substantial
+      visual or structural improvements.
+    </li>
+
+    <li>
+      Changing the difficulty as part of a larger,
+      genuine recreation.
+    </li>
+
+    <li>
+      Introducing new creative elements that complement
+      the original level's theme.
+    </li>
+  </ul>
+
+  <h3 class="denied">Not acceptable</h3>
+
+  <ul>
+    <li>
+      Direct copies of the original level.
+    </li>
+
+    <li>
+      Extensions that simply add gameplay to an
+      otherwise unchanged level.
+    </li>
+
+    <li>
+      Buffed or nerfed copies where difficulty changes
+      are the primary difference.
+    </li>
+
+    <li>
+      Copies with only a different song, name,
+      background color, or minor visual changes.
+    </li>
+
+    <li>
+      Reuploads of another creator's recreation
+      presented as original work.
+    </li>
+  </ul>
+
+  <p>
+    A recreation may contain extensions, buffs, nerfs,
+    or visual changes, but these changes alone do not
+    make it a genuine remake. Staff will evaluate the
+    level as a whole rather than relying on a fixed
+    percentage of changed objects.
+  </p>
+
+  <h3>Visual comparison</h3>
+
+  <div class="examples">
+    <div>
+      <img src="remake-example-1.webp"
+           alt="First Geometry Dash level comparison">
+      <p class="example-label">Comparison 1</p>
+    </div>
+
+    <div>
+      <img src="remake-example-2.webp"
+           alt="Second Geometry Dash level comparison">
+      <p class="example-label">Comparison 2</p>
+    </div>
+  </div>
+
+  <p>
+    This comparison illustrates how a recreation can
+    retain a recognizable theme and gameplay identity
+    while introducing redesigned structures, obstacles,
+    and decoration.
+  </p>
+
+  <div class="notice">
+    A remake should feel like a new interpretation of
+    the original level, not simply another copy of it.
+  </div>
+</section>
+
+<section class="section" id="verification">
+  <h2>03 — Verification and Human Limits</h2>
+
+  <p>
+    Unlike traditional demon lists, the EDRL accepts
+    both verified and unverified recreations.
+    A full legitimate completion is not required
+    for a level to be considered.
+  </p>
+
+  <p>
+    However, unverified status does not mean that
+    impossible gameplay is permitted.
+  </p>
+
+  <ul>
+    <li>
+      The level must be reasonably achievable by
+      a sufficiently skilled human player.
+    </li>
+
+    <li>
+      Gameplay that requires impossible inputs or
+      unavoidable deaths is not eligible.
+    </li>
+
+    <li>
+      Staff may consider legitimate progress,
+      individual runs, gameplay demonstrations,
+      and comparisons with existing difficult levels.
+    </li>
+
+    <li>
+      A botted showcase may demonstrate an unverified
+      level, but it must be clearly identified as such.
+    </li>
+
+    <li>
+      A botted showcase is not proof of human
+      verification or a legitimate player record.
+    </li>
+  </ul>
+
+  <p>
+    Extremely difficult levels are not automatically
+    considered impossible. Staff will evaluate their
+    gameplay and available evidence individually.
+  </p>
+
+  <p>
+    Unverified levels may receive provisional placements
+    until sufficient evidence becomes available.
+  </p>
+</section>
+
+<section class="section" id="ranking">
+  <h2>04 — Ranking and Difficulty</h2>
+
+  <p>
+    Levels are ranked from hardest to easiest.
+    Position #1 represents the hardest recreation
+    currently ranked on the list.
+  </p>
+
+  <p>
+    Rankings are based on gameplay difficulty,
+    not popularity, decoration quality, creator
+    reputation, or the difficulty of the original
+    Extreme Demon alone.
+  </p>
+
+  <p>Staff may consider the following factors:</p>
+
+  <ul>
+    <li>Overall gameplay difficulty.</li>
+    <li>Timing precision and consistency.</li>
+    <li>Level length and endurance requirements.</li>
+    <li>Difficulty distribution throughout the level.</li>
+    <li>Legitimate player progress and completions.</li>
+    <li>Comparisons with other ranked recreations.</li>
+    <li>Feedback from experienced players.</li>
+  </ul>
+
+  <p>
+    Rankings are subject to change as new evidence
+    becomes available. A placement is not permanent
+    and may be adjusted when staff determine that
+    another position is more accurate.
+  </p>
+</section>
+
+<section class="section" id="submissions">
+  <h2>05 — Level Submissions</h2>
+
+  <p>
+    Players and creators may submit eligible recreations
+    using the level submission form on the homepage.
+  </p>
+
+  <p>Submissions should include accurate information:</p>
+
+  <ul>
+    <li>The recreation's name.</li>
+    <li>The Geometry Dash level ID.</li>
+    <li>The original Extreme Demon's name.</li>
+    <li>The correct creator or creator team.</li>
+    <li>A video showcasing the submitted recreation.</li>
+  </ul>
+
+  <p>
+    The showcase should represent the version of the
+    level being submitted. If the video contains
+    botted gameplay, this must be disclosed.
+  </p>
+
+  <p>
+    Do not intentionally provide misleading information,
+    submit stolen work, or repeatedly submit the same
+    rejected level without meaningful changes or
+    additional evidence.
+  </p>
+
+  <p>
+    Staff may request additional information before
+    deciding whether a recreation qualifies.
+  </p>
+</section>
+
+<section class="section" id="records">
+  <h2>06 — Record Requirements</h2>
+
+  <p>
+    Player records must be achieved legitimately on
+    a recreation currently ranked on the EDRL.
+    Submissions must accurately represent the player's
+    own gameplay and progress.
+  </p>
+
+  <ul>
+    <li>
+      The submitted Geometry Dash username must
+      correctly identify the player.
+    </li>
+
+    <li>
+      The record must be achieved on the correct
+      ranked version of the level.
+    </li>
+
+    <li>
+      The submitted percentage must match the
+      progress shown in the recording.
+    </li>
+
+    <li>
+      A record submitted as a normal-mode percentage
+      must begin at 0%.
+    </li>
+
+    <li>
+      Practice mode and start-position runs must not
+      be submitted as normal-mode records.
+    </li>
+
+    <li>
+      A video showing the submitted record must
+      be provided.
+    </li>
+
+    <li>
+      Unedited raw footage with clearly audible
+      clicks or taps is mandatory.
+    </li>
+
+    <li>
+      A 100% completion must show the full
+      legitimate completion of the level.
+    </li>
+
+    <li>
+      Records must not contain gameplay-altering
+      cheats or unfair assistance.
+    </li>
+  </ul>
+
+  <p>
+    Staff may request additional evidence when the
+    supplied recording is insufficient to establish
+    the legitimacy of a record.
+  </p>
+</section>
+
+<section class="section" id="footage">
+  <h2>07 — Raw Footage Requirements</h2>
+
+  <div class="notice">
+    Raw footage with audible clicks or taps is
+    mandatory for every player record submission.
+    A showcase video alone is not sufficient.
+  </div>
+
+  <p>
+    Raw footage allows staff to review the original
+    gameplay and determine whether the submitted
+    record was achieved legitimately.
+  </p>
+
+  <h3>Required evidence</h3>
+
+  <ul>
+    <li>
+      The footage must contain the entire submitted
+      attempt, from its beginning to its end.
+    </li>
+
+    <li>
+      Clicks, key presses, or touchscreen taps must
+      be clearly audible throughout the attempt.
+    </li>
+
+    <li>
+      The gameplay must be visible and sufficiently
+      clear for staff to review.
+    </li>
+
+    <li>
+      The footage must not contain cuts, speed changes,
+      spliced attempts, or alterations that conceal
+      relevant gameplay.
+    </li>
+
+    <li>
+      The raw footage and public record video must
+      represent the same submitted attempt.
+    </li>
+
+    <li>
+      The recording must show enough information
+      to identify the level and submitted progress.
+    </li>
+  </ul>
+
+  <h3>Additional recommendations</h3>
+
+  <ul>
+    <li>Use clear recording quality.</li>
+    <li>Keep microphone audio distinguishable from music.</li>
+    <li>Keep the original recording until staff finish reviewing it.</li>
+    <li>Avoid overlays that obstruct important gameplay.</li>
+    <li>Record only what is needed to demonstrate the record.</li>
+  </ul>
+
+  <p>
+    A facecam is not required. Players should avoid
+    including unnecessary personal information in
+    their recordings.
+  </p>
+
+  <p>
+    Raw footage is submitted for staff review and
+    is not intended to be publicly displayed.
+  </p>
+
+  <p>
+    Staff may reject recordings that are incomplete,
+    unclear, edited, or missing audible inputs.
+  </p>
+</section>
+
+<section class="section" id="mods">
+  <h2>08 — Modifications and Cheating</h2>
+
+  <p>
+    Records must reflect the player's own skill.
+    Modifications that provide unfair gameplay
+    advantages are prohibited.
+  </p>
+
+  <h3 class="denied">Prohibited for legitimate records</h3>
+
+  <ul>
+    <li>Noclip or collision bypasses.</li>
+    <li>Macros, bots, or automated gameplay.</li>
+    <li>Speed hacks that alter gameplay speed.</li>
+    <li>Artificially generated gameplay inputs.</li>
+    <li>Modified hitboxes or obstacles that make the level easier.</li>
+    <li>Splicing multiple attempts into one record.</li>
+    <li>Submitting another player's gameplay as your own.</li>
+    <li>Any other undisclosed unfair gameplay assistance.</li>
+  </ul>
+
+  <h3>Cosmetic and utility modifications</h3>
+
+  <p>
+    Cosmetic modifications, recording tools, and
+    interface improvements may be acceptable when
+    they do not provide an unfair gameplay advantage.
+  </p>
+
+  <p>
+    Modifications affecting physics, input handling,
+    visibility, timing, or game behavior may require
+    individual staff review.
+  </p>
+
+  <p>
+    If you are unsure whether a modification is
+    permitted, ask staff before submitting your record.
+  </p>
+</section>
+
+<section class="section" id="updates">
+  <h2>09 — Level Updates</h2>
+
+  <p>
+    Creators may update their recreations after
+    they have been accepted onto the list.
+    However, significant gameplay changes can
+    affect the level's ranking and existing records.
+  </p>
+
+  <ul>
+    <li>
+      Minor visual changes may not require a
+      ranking adjustment.
+    </li>
+
+    <li>
+      Significant buffs, nerfs, or gameplay
+      redesigns may require a new difficulty review.
+    </li>
+
+    <li>
+      Creators should inform staff about major
+      changes to ranked recreations.
+    </li>
+
+    <li>
+      Staff will determine whether records achieved
+      on older versions remain eligible.
+    </li>
+
+    <li>
+      Levels that no longer meet the eligibility
+      requirements may be removed.
+    </li>
+  </ul>
+</section>
+
+<section class="section" id="appeals">
+  <h2>10 — Rejections and Appeals</h2>
+
+  <p>
+    A rejected submission does not necessarily mean
+    that the level or player has been permanently
+    disqualified.
+  </p>
+
+  <p>Common reasons for rejection include:</p>
+
+  <ul>
+    <li>The level does not qualify as a genuine remake.</li>
+    <li>The original level does not meet the eligibility rules.</li>
+    <li>The recreation appears to exceed human limits.</li>
+    <li>Insufficient showcase or record evidence.</li>
+    <li>Missing or unclear raw footage.</li>
+    <li>Incorrect submission information.</li>
+    <li>Evidence of unfair gameplay assistance.</li>
+  </ul>
+
+  <p>
+    Players and creators may request reconsideration
+    by providing additional evidence, correcting
+    submission errors, or explaining why they
+    believe a decision was incorrect.
+  </p>
+
+  <p>
+    Appeals should remain respectful and focus
+    on relevant evidence. Harassment or pressure
+    directed toward staff is not acceptable.
+  </p>
+</section>
+
+<section class="section" id="staff">
+  <h2>11 — Staff Decisions</h2>
+
+  <p>
+    EDRL staff are responsible for reviewing
+    submissions, maintaining rankings, and
+    protecting the integrity of the list.
+  </p>
+
+  <p>Staff may:</p>
+
+  <ul>
+    <li>Accept or reject level submissions.</li>
+    <li>Accept or reject player records.</li>
+    <li>Request additional evidence.</li>
+    <li>Adjust ranking positions.</li>
+    <li>Review previously accepted records.</li>
+    <li>Remove records found to be illegitimate.</li>
+    <li>Remove levels that no longer qualify.</li>
+    <li>Update these guidelines when necessary.</li>
+  </ul>
+
+  <p>
+    Decisions should be based on the available
+    evidence and applied consistently, regardless
+    of a player's popularity or relationship
+    with staff.
+  </p>
+
+  <p>
+    Situations not explicitly covered by these
+    guidelines will be evaluated individually.
+    Staff should prioritize fairness, legitimate
+    gameplay, and the original purpose of the EDRL.
+  </p>
+
+  <div class="notice">
+    The purpose of the EDRL is to celebrate creative
+    Extreme Demon recreations and legitimate
+    achievements within the Geometry Dash community.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Extreme Demon Recreation List · Fan-made project
+  <br>
+  <a href="index.html">Return to the list</a>
+</footer>
+
+</body>
+</html>
